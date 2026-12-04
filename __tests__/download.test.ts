@@ -1,19 +1,6 @@
 import {jest, describe, test, expect, beforeEach} from '@jest/globals'
 import * as path from 'path'
 
-// Mock @actions/github before importing modules that use it
-jest.unstable_mockModule('@actions/github', () => ({
-  context: {
-    repo: {
-      owner: 'actions',
-      repo: 'toolkit'
-    },
-    runId: 123,
-    serverUrl: 'https://github.com'
-  },
-  getOctokit: jest.fn()
-}))
-
 // Mock @actions/core
 jest.unstable_mockModule('@actions/core', () => ({
   getInput: jest.fn(),
